@@ -7,8 +7,8 @@
     <link>https://www.namecoin.org/</link>
     <atom:link href="https://www.namecoin.org/feed.rss" rel="self" type="application/rss+xml" />
     <language>en</language>
-    <pubDate>Thu, 17 Dec 2026 04:27:27 +0000</pubDate>
-    <lastBuildDate>Thu, 17 Dec 2026 04:27:27 +0000</lastBuildDate>
+    <pubDate>Thu, 17 Dec 2026 04:44:34 +0000</pubDate>
+    <lastBuildDate>Thu, 17 Dec 2026 04:44:34 +0000</lastBuildDate>
     <generator>Jekyll</generator>
     <image>
       <url>https://www.namecoin.org/images/logo.png</url>
@@ -17,6 +17,33 @@
       <width>134</width>
       <height>25</height>
     </image>
+    
+      <item>
+        <title>Namecoin will be at 40C3 and FOSDEM 2027</title>
+        <description>&lt;p&gt;We’re happy to announce that Namecoin will have an Assembly at &lt;a href=&quot;https://events.ccc.de/congress/2026/wiki/index.php/Main_Page&quot;&gt;40C3 (the 40th Chaos Communication Congress)&lt;/a&gt; in Hamburg, December 27-30. We will once again be hosted by the &lt;a href=&quot;https://decentral.community/&quot;&gt;CDC (Critical Decentralization Cluster)&lt;/a&gt;. We will also have a presence at &lt;a href=&quot;https://www.fosdem.org/2027/&quot;&gt;FOSDEM 2027&lt;/a&gt; in Brussels, January 30-31.&lt;/p&gt;
+
+&lt;p&gt;Our talks are coming very down to the wire, and details are still in flux. Our talks (or their absence, if we are unlucky) will likely be announced at the following places:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://pretalx.riat.at/40c3/&quot;&gt;Critical Decentralization Cluster schedule at 40C3&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://fosdem.org/2027/schedule/track/decentralized-internet-and-privacy/&quot;&gt;Decentralized Internet and Privacy Devroom schedule at FOSDEM 2027&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Recordings and live streams should happen at FOSDEM. Maybe also at C3 if we’re fortunate.&lt;/p&gt;
+
+&lt;p&gt;If you’d like to meet up with us at C3, the usual methods (c3nav, etc) should lead you to the CDC and the Namecoin Assembly. At FOSDEM, the managers of the Decentralized Internet and Privacy Devroom may be able to point you in our direction. Some of us will also be reachable in the #namecoin-dev Matrix channel during both events.&lt;/p&gt;
+
+&lt;p&gt;We would like to give a huge thank-you to Power Up Privacy, Cyphrs, RIAT, and Sibermerdeka for facilitating our presence. See you in Hamburg and Brussels!&lt;/p&gt;
+</description>
+        <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+        <link>https://www.namecoin.org/2026/12/17/40c3-fosdem-2027.html</link>
+        <guid isPermaLink="true">https://www.namecoin.org/2026/12/17/40c3-fosdem-2027.html</guid>
+        <dc:creator>Jeremy Rand</dc:creator>
+        
+        <category>News</category>
+        
+        
+      </item>
     
       <item>
         <title>Embedding Encaya in ncp11</title>
@@ -354,60 +381,6 @@
         <pubDate>Fri, 26 Sep 2025 00:00:00 +0000</pubDate>
         <link>https://www.namecoin.org/2025/09/26/gcer-2025.html</link>
         <guid isPermaLink="true">https://www.namecoin.org/2025/09/26/gcer-2025.html</guid>
-        <dc:creator>Jeremy Rand</dc:creator>
-        
-        <category>News</category>
-        
-        
-      </item>
-    
-      <item>
-        <title>Is Post-Quantum Namecoin TLS Feasible?</title>
-        <description>&lt;p&gt;As the shelf life of most public-key cryptography nears its quantum-induced termination, many protocols are moving toward post-quantum (PQ) cryptography. PQ crypto, defined as cryptosystems that are believed to be secure against both classical and quantum cryptanalysis, is an active research area, with rapid advances happening in both the cryptosystems and the attacks. It would be nice if we had more time to research secure PQ cryptosystems, but alas we do not have that luxury. TLS is thus beginning to deploy PQ crypto. Which begs the question: how is Namecoin affected by PQ crypto adoption in TLS?&lt;/p&gt;
-
-&lt;p&gt;There are actually three different cryptosystems in Namecoin TLS that need a PQ replacement:&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;Replacing ECDHE for the TLS handshake.&lt;/li&gt;
-  &lt;li&gt;Replacing ECDSA for the X.509 certificates.&lt;/li&gt;
-  &lt;li&gt;Replacing Schnorr for the on-chain transactions.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;What would they be replaced with?&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;ECDHE would be replaced with something like CRYSTALS-Kyber (standardized by NIST as ML-KEM).&lt;/li&gt;
-  &lt;li&gt;ECDSA would be replaced with something like CRYSTALS-Dilithium (standardized by NIST as ML-DSA).&lt;/li&gt;
-  &lt;li&gt;Schnorr would be replaced with CRYSTALS-Dilithium, or perhaps something like Falcon or Lamport signatures.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;(Yes, cryptographers like sci-fi jokes when naming things.)&lt;/p&gt;
-
-&lt;p&gt;And who has to do the work to replace them?&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;ECDHE is handled by web browsers. Encaya doesn’t touch this. Web browsers are already starting to deploy CRYSTALS-Kyber; no action is needed on Namecoin’s end.&lt;/li&gt;
-  &lt;li&gt;ECDSA in X.509 is handled specially by Encaya. It’s our job to make sure this doesn’t break when users try to use CRYSTALS-Dilithium!&lt;/li&gt;
-  &lt;li&gt;Schnorr on-chain is handled by Bitcoin. As the Bitcoin community moves toward PQ crypto adoption, Namecoin will have to follow Bitcoin on a softfork, but no additional action is needed on Namecoin’s end.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;Yeah, uh, about number 2. What’s the challenge with CRYSTALS-Dilithium? The big problem is that Dilithium involves really really big public keys and really really big signatures (at least compared to ECDSA). Specifically, Dilithium5 public keys are 2592 bytes, with signatures of 4595 bytes. Dilithium is probably not catastrophic for TLS in general, but recall that Encaya needs to staple a public key (and maybe a signature too) into the AIA Issuer URL as well as the Issuer/Subject Serial Number. Mainstream TLS clients generally have no reason to expect massive amounts of data in these fields.&lt;/p&gt;
-
-&lt;p&gt;I already looked into the &lt;a href=&quot;/2025/09/07/whats-maximum-length-aia-issuer-url-windows-11-cryptoapi.html&quot;&gt;length limit of the AIA Issuer URL&lt;/a&gt;. The gist is that it’ll give a bit over 65 kB of data. That’s totally fine for Dilithium. However, other limits come into play. &lt;a href=&quot;https://docs.openssl.org/3.2/man3/SSL_CTX_set_max_cert_list/&quot;&gt;OpenSSL imposes a length limit&lt;/a&gt; of 100 KiB on the entire cert chain (the manual says 100 kB, but it’s wrong; the OpenSSL devs apparently are illiterate about the metric system). Given that the stapled data shows up 3 times in the TLS cert chain (AIA Issuer URL, Issuer Serial Number, and Subject Serial Number), that means we have a maximum of ~33.3 KiB to work with. (We have to fit the rest of the cert chain in too!) I couldn’t find any official documentation on the limits in Firefox (&lt;a href=&quot;https://0x00.cl/blog/2024/exploring-tls-certs/&quot;&gt;this article by Tomás Gutiérrez&lt;/a&gt; suggests Firefox is less tolerant than OpenSSL), but by manual testing, I found that stapled data of 32 kB worked OK, while 34 kB made Firefox so unhappy that it managed to show a TLS error with an &lt;em&gt;empty&lt;/em&gt; error code (wat). So for practical purposes, our limits for Firefox look very close to those of OpenSSL. Microsoft Edge seems mildly more tolerant than Firefox, but I didn’t try to nail down how much more tolerant.&lt;/p&gt;
-
-&lt;p&gt;As far as I can tell, 32 kB of stapled data will easily meet our needs. It’s considerably larger than what we’d need for a Dilithium5 public key and a Dilithium5 signature, even if they were hex-encoded. In practice, we would probably use base64 encoding (more compact). TLS would probably use Dilithium2 or Dilithium3 (either of which would yield smaller public keys), and Bitcoin might wind up using Falcon, which has even smaller signatures than Dilithium2.&lt;/p&gt;
-
-&lt;p&gt;It’s not clear to me whether 32 kB of stapled data would be able to handle SPV proofs (&lt;a href=&quot;https://github.com/handshake-org/HIPs/blob/master/HIP-0017.md&quot;&gt;as Handshake is doing&lt;/a&gt;), but on the other hand I am not convinced that stapling SPV proofs into a TLS handshake is something that Namecoin needs.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/memes/ought-to-be-enough.jpg&quot; alt=&quot;~32 kB of stapled data in the Subject Serial Number ought to be enough for anyone?&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;So, Namecoin’s Encaya certificate format is reasonably well prepared for a PQ transition. There will probably be plentiful drama elsewhere though. No ETA, as far as I’m aware, of when mainstream browsers will support Dilithium certificates.&lt;/p&gt;
-
-&lt;p&gt;This work was funded by Power Up Privacy.&lt;/p&gt;
-</description>
-        <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate>
-        <link>https://www.namecoin.org/2025/09/23/is-post-quantum-namecoin-tls-feasible.html</link>
-        <guid isPermaLink="true">https://www.namecoin.org/2025/09/23/is-post-quantum-namecoin-tls-feasible.html</guid>
         <dc:creator>Jeremy Rand</dc:creator>
         
         <category>News</category>
